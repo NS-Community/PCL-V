@@ -28,7 +28,7 @@ public partial class PageSetupAbout : MyPageRight
         BtnSourceCode.Click +=
             (_, _) => Basics.OpenPath("https://github.com/PCL-Community/PCL2-CE");
         BtnContributors.Click += (_, _) =>
-            Basics.OpenPath("https://github.com/PCL-Community/PCL2-CE/graphs/contributors");
+            Basics.OpenPath("https://github.com/NS-Community/PCL-V/graphs/contributors");
         BtnCommunitySource.Click +=
             (_, _) => Basics.OpenPath("https://github.com/PCL-Community/PCL2-CE");
         BtnCommunityLobbyPrivacy.Click += (_, _) =>

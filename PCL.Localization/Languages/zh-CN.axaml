@@ -2641,6 +2641,7 @@
     <sys:String x:Key="Setup.Feedback.Item.Type">类型：{0}</sys:String>
     <sys:String x:Key="Setup.Feedback.Item.ViewDetail">查看详情</sys:String>
     <sys:String x:Key="Setup.Feedback.LoadFailed">无法获取到内容</sys:String>
+    <sys:String x:Key="Setup.Feedback.LoadFailedHint">GitHub 接口暂时不可用（可能触发了访问限流），无法在应用内展示反馈列表。&#xA;请前往 GitHub Issues 查看已有反馈或提交新反馈。</sys:String>
     <sys:String x:Key="Setup.Feedback.Loading">正在获取反馈列表</sys:String>
     <sys:String x:Key="Setup.Feedback.Reminder.Message">若要汇报 Bug，请点击“打开文件夹”并上传 Launch-{0}-[一串数字].log 中包含错误信息的文件。&#xA;&#xA;游戏崩溃一般与启动器无关，请不要因为游戏崩溃而提交启动器反馈。</sys:String>
     <sys:String x:Key="Setup.Feedback.Reminder.NotNeeded">不需要</sys:String>

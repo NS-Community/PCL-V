@@ -2591,6 +2591,7 @@
     <sys:String x:Key="Setup.Feedback.Item.Type">型別：{0}</sys:String>
     <sys:String x:Key="Setup.Feedback.Item.ViewDetail">檢視詳情</sys:String>
     <sys:String x:Key="Setup.Feedback.LoadFailed">無法取得到內容</sys:String>
+    <sys:String x:Key="Setup.Feedback.LoadFailedHint">GitHub 介面暫時無法使用（可能觸發存取限流），無法在應用程式內顯示回饋列表。&#xA;請前往 GitHub Issues 檢視已有回饋或提交新回饋。</sys:String>
     <sys:String x:Key="Setup.Feedback.Loading">正在取得回饋清單</sys:String>
     <sys:String x:Key="Setup.Feedback.Reminder.Message">若要彙報 Bug，請點擊「開啟資料夾」並上傳 Launch-{0}-[一串數字].log 中包含錯誤資訊的檔案。&#xA;&#xA;遊戲崩潰一般與啟動器無關，請不要因為遊戲崩潰而提交啟動器回饋。</sys:String>
     <sys:String x:Key="Setup.Feedback.Reminder.NotNeeded">不需要</sys:String>

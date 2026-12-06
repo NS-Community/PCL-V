@@ -51,6 +51,29 @@
                 </StackPanel>
             </ui:MyCard>
 
+            <ui:MyCard x:Name="PanLoadFailed"
+                       Margin="0,15,0,0"
+                       IsVisible="{Binding ShowLoadNotice}">
+                <StackPanel Margin="20,30,18,22">
+                    <TextBlock TextWrapping="Wrap"
+                               Text="{loc:Loc Setup.Feedback.LoadFailedHint}" />
+                    <Grid Height="35"
+                          Margin="0,15,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"
+                                              SharedSizeGroup="Button" />
+                        </Grid.ColumnDefinitions>
+                        <ui:MyButton x:Name="BtnLoadFailedOpen"
+                                     Grid.Column="0"
+                                     MinWidth="140"
+                                     Padding="13,0"
+                                     HorizontalAlignment="Left"
+                                     ColorType="Highlight"
+                                     Text="{loc:Loc Setup.Feedback.Submit.Open}" />
+                    </Grid>
+                </StackPanel>
+            </ui:MyCard>
+
             <StackPanel x:Name="PanContent"
                         Margin="0,15,0,0">
                 <ui:MyCard x:Name="PanContentProcessing"

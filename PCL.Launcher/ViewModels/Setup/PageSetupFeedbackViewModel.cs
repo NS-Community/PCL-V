@@ -10,6 +10,12 @@ namespace PCL;
 /// <summary>设置页面中「反馈」页的视图模型。</summary>
 public partial class PageSetupFeedbackViewModel : ViewModelBase
 {
+    /// <summary>PCL V 的反馈入口，页内列表与按钮都指向这里。</summary>
+    public const string IssuesUrl = "https://github.com/NS-Community/PCL-V/issues";
+
+    private const string IssuesApiUrl =
+        "https://api.github.com/repos/NS-Community/PCL-V/issues?state=all&sort=created&per_page=200";
+
     public enum TagId : long
     {
         Processing = 6820804544L,
@@ -43,6 +49,9 @@ public partial class PageSetupFeedbackViewModel : ViewModelBase
     [ObservableProperty] public partial bool ShowWait { get; set; }
 
     [ObservableProperty] public partial bool ShowWaitingProcess { get; set; }
+
+    /// <summary>GitHub 接口不可用（如触发限流）时展示提示卡片。</summary>
+    [ObservableProperty] public partial bool ShowLoadNotice { get; set; }
 
     public IReadOnlyList<SetupFeedbackEntry> Items { get; private set; } = [];
 
@@ -84,7 +93,7 @@ public partial class PageSetupFeedbackViewModel : ViewModelBase
     public static List<FeedbackItem> FetchFeedbackList()
     {
         var json = Requester.FetchJson(
-            "https://api.github.com/repos/PCL-Community/PCL2-CE/issues?state=all&sort=created&per_page=200",
+            IssuesApiUrl,
             new RequestParam
             {
                 Retries = 3,
@@ -123,7 +132,8 @@ public partial class PageSetupFeedbackViewModel : ViewModelBase
                     Content = issue["body"]?.ToString() ?? string.Empty,
                     Url = issue["html_url"]?.ToString() ?? string.Empty,
                     LabelIds = labels,
-                    Type = issueType
+                    Type = issueType,
+                    State = issue["state"]?.ToString() ?? string.Empty
                 });
         }
 
@@ -138,8 +148,12 @@ public partial class PageSetupFeedbackViewModel : ViewModelBase
         var grouped = new List<SetupFeedbackEntry>();
         foreach (var item in source ?? [])
         {
-            var tag = item.LabelIds.Find(tagKeys.Contains);
-            if (tag is null) continue;
+            // PCL V 的 Issue 没有沿用 PCL2-CE 的状态标签 ID，按开关状态兜底归类，
+            // 否则新反馈会全部被过滤掉、页面看起来是空的。
+            var tag = item.LabelIds.Find(tagKeys.Contains)
+                      ?? (item.State.Equals("closed", StringComparison.OrdinalIgnoreCase)
+                          ? ((long)TagId.Completed).ToString()
+                          : ((long)TagId.Processing).ToString());
             grouped.Add(new SetupFeedbackEntry(tag, item));
             if (!Groups.TryGetValue(tag, out var rows)) continue;
             rows.Rows.Add(
@@ -209,5 +223,6 @@ public sealed class FeedbackItem
     public required string Url { get; init; }
     public required List<string> LabelIds { get; init; }
     public required string Type { get; init; }
+    public string State { get; init; } = string.Empty;
     public DateTime CreatedAt { get; init; }
 }

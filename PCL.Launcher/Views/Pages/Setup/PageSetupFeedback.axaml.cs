@@ -13,10 +13,9 @@ namespace PCL.Views.Pages.Setup;
 /// </summary>
 public partial class PageSetupFeedback : MyPageRight, IRefreshable
 {
-    private const string IssuesUrl = "https://github.com/PCL-Community/PCL2-CE/issues";
-
     private readonly Loading.LoaderTask<bool, List<FeedbackItem>> _loader;
     private bool _loaded;
+    private bool _loadFailed;
 
     public PageSetupFeedback()
     {
@@ -27,7 +26,10 @@ public partial class PageSetupFeedback : MyPageRight, IRefreshable
         _loader = new Loading.LoaderTask<bool, List<FeedbackItem>>(
             "FeedbackList",
             LoadFeedbackList);
-        BtnManageOpen.Click += (_, _) => Basics.OpenPath(IssuesUrl);
+        BtnManageOpen.Click += (_, _) =>
+            Basics.OpenPath(PageSetupFeedbackViewModel.IssuesUrl);
+        BtnLoadFailedOpen.Click += (_, _) =>
+            Basics.OpenPath(PageSetupFeedbackViewModel.IssuesUrl);
 
         Loaded += (_, _) =>
         {
@@ -56,13 +58,25 @@ public partial class PageSetupFeedback : MyPageRight, IRefreshable
     {
     }
 
-    private static void LoadFeedbackList(Loading.LoaderTask<bool, List<FeedbackItem>> task)
+    private void LoadFeedbackList(Loading.LoaderTask<bool, List<FeedbackItem>> task)
     {
-        task.output = PageSetupFeedbackViewModel.FetchFeedbackList();
+        try
+        {
+            task.output = PageSetupFeedbackViewModel.FetchFeedbackList();
+            _loadFailed = false;
+        }
+        catch (Exception ex)
+        {
+            // GitHub API 对未登录请求会限流（403），此时不把裸错误码抛给页面。
+            LauncherCommon.Log(ex, "[Feedback] 获取 GitHub Issues 失败");
+            task.output = [];
+            _loadFailed = true;
+        }
     }
 
     private void RefreshList()
     {
+        ViewModel.ShowLoadNotice = _loadFailed;
         ViewModel.SetItems(_loader.output);
     }
 
