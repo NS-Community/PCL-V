@@ -87,6 +87,8 @@ Everyone is welcome to try it out!
 - We recommend a newer OS for a better experience.
 - You can still try PCL V on unsupported systems, but you may run into more problems.
 
+## If you like it, Thanks for you give a STAR!
+
 ## 🔒 License
 
 - `PCL.Launcher/` and `PCL.Launcher.Core/` use a [custom license](https://github.com/NS-Community/PCL-V/blob/main/PCL.Launcher.Core/LICENCE)
