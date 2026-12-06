@@ -3349,9 +3349,6 @@
     <sys:String x:Key="Setup.Update.Flatpak">Update through Flatpak/software centre</sys:String>
     <sys:String x:Key="Setup.Update.OpenDownload">Open download page</sys:String>
     <sys:String x:Key="Setup.Update.Latest">Already up to date</sys:String>
-    <sys:String x:Key="Setup.Update.MirrorChyanCdk.Get">Get CDK</sys:String>
-    <sys:String x:Key="Setup.Update.MirrorChyanCdk.Label">MirrorChyan CDK</sys:String>
-    <sys:String x:Key="Setup.Update.MirrorChyanCdk.ToolTip">MirrorChyan (mirrorchyan.com) is a paid third-party application distribution platform that provides high-speed download sources in China.&#xA;This is an optional service. Leaving the CDK blank does not affect normal use or updates.&#xA;If you have a MirrorChyan CDK, you can provide it to PCL V, and the launcher will prioritise its high-speed download source for software updates. This can also help reduce pressure on the community update server...</sys:String>
     <sys:String x:Key="Setup.Update.OtherOptions.Placeholder">AquaCL 3 is the first major update of PCL V. It brings a refreshing new design, uses the latest development technologies, completely rebuilds the core experience, and adds support for macOS, Linux, and other platforms.</sys:String>
     <sys:String x:Key="Setup.Update.OtherOptions.Title">Other update options - upgrade to AquaCL</sys:String>
     <sys:String x:Key="Setup.Update.RestartInstall">Restart to install</sys:String>
@@ -3681,7 +3678,7 @@
     <sys:String x:Key="Update.Action">Update</sys:String>
     <sys:String x:Key="Update.Available">A new launcher version is available ({0} -&gt; {1})&#xA;Update now?</sys:String>
     <sys:String x:Key="Update.Check.Failed">Unable to get latest version information. Please check your network connection.</sys:String>
-    <sys:String x:Key="Update.CommunityNotice.Body">You are using PCL V from PCL-Community. Please DO NOT report issues to the original repository!&#xA;PCL-Community and its members are not affiliated with LTCat (龙腾猫跃), and do not guarantee your usage.&#xA;&#xA;If you downloaded PCL V by mistake, we recommend using the original PCL instead.&#xA;If you downloaded PCL V by mistake, we recommend using the original PCL instead.&#xA;If you downloaded PCL V by mistake, we recommend using the original PCL instead.&#xA;&#xA;Differences from the original version:&#xA;- Themes: only some fixed blue themes; no plans to add new themes.&#xA;- Toolbox: some content from the original version is missing (Echo Cave, Don't Click).&#xA;&#xA;This message will be shown once after a launcher update.</sys:String>
+    <sys:String x:Key="Update.CommunityNotice.Body">You are using PCL V from NS-Community. Please report issues to the PCL-V repository instead of the original repository!&#xA;NS-Community and its members are not affiliated with LTCat (龙腾猫跃), and do not guarantee your usage.&#xA;&#xA;If you downloaded PCL V by mistake, we recommend using the original PCL instead.&#xA;&#xA;This message will be shown once after a launcher update.</sys:String>
     <sys:String x:Key="Update.CommunityNotice.Confirm">I understand</sys:String>
     <sys:String x:Key="Update.CommunityNotice.Title">PCL V notice</sys:String>
     <sys:String x:Key="Update.Error.FetchFailed">Failed to get launcher update. Please check your network connection.</sys:String>
@@ -3690,7 +3687,7 @@
     <sys:String x:Key="Update.Error.Sha256Mismatch">Update file SHA256 mismatch. Expected: {0}, actual: {1}</sys:String>
     <sys:String x:Key="Update.Error.UnableToGetUpdate">Unable to get update information</sys:String>
     <sys:String x:Key="Update.Error.UpdateBlocked">Update failed</sys:String>
-    <sys:String x:Key="Update.Error.UpdateBlockedMessage">PCL V cannot update because it was blocked by Windows Security or does not have sufficient permissions.&#xA;Please add the PCL V folder to the exclusion list, or manually replace the current file with {0}PCL\Plain Craft Launcher Community Edition.exe!</sys:String>
+    <sys:String x:Key="Update.Error.UpdateBlockedMessage">PCL V cannot update because it was blocked by Windows Security or does not have sufficient permissions.&#xA;Please add the PCL V folder to the exclusion list, or manually replace the current file with {0}PCL\PCL.Launcher.exe!</sys:String>
     <sys:String x:Key="Update.Service.PclCe">PCL V service</sys:String>
     <sys:String x:Key="Update.Title">Launcher update</sys:String>
     <sys:String x:Key="Update.ManualDownloadRequired">In-app update installation is not available on this platform. Please download it manually from the release page.</sys:String>

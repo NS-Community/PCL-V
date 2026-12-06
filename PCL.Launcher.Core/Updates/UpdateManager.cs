@@ -101,7 +101,7 @@ public static class UpdateManager
         var dlTargetPath = Path.Combine(
             LauncherPaths.ExecutableDirectory,
             "PCL",
-            "Plain Craft Launcher Community Edition.exe");
+            "PCL.Launcher.exe");
         LauncherCommon.RunInNewThread(() =>
         {
             try
@@ -242,7 +242,7 @@ public static class UpdateManager
             var fileName = Path.Combine(
                 LauncherPaths.ExecutableDirectory,
                 "PCL",
-                "Plain Craft Launcher Community Edition.exe");
+                "PCL.Launcher.exe");
             if (!File.Exists(fileName))
             {
                 LauncherCommon.Log("[System] 更新失败：未找到更新文件");

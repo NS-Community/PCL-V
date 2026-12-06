@@ -224,7 +224,7 @@ public sealed class StartupEffects(
                         Lang.Text("Main.SpecialVersion.OpenDownloadPageAndExit"),
                         () =>
                         {
-                            OpenWebsite("https://github.com/PCL-Community/PCL2-CE/releases/latest");
+                            OpenWebsite("https://github.com/NS-Community/PCL-V/releases/latest");
                             UiInteraction.Shutdown();
                         })),
                 IsWarn = true
