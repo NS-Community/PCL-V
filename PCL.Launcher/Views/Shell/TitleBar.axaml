@@ -66,14 +66,14 @@
                         Width="20"
                         Height="18"
                         IsHitTestVisible="False">
-                    <TextBlock HorizontalAlignment="Center"
-                               VerticalAlignment="Center"
-                               Margin="0,-1,0,0"
-                               Text="V"
-                               FontSize="14"
-                               FontWeight="Bold"
-                               Foreground="{DynamicResource ColorBrush3}"
-                               IsHitTestVisible="False" />
+                    <Image HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Margin="0,-1,0,0"
+                           Width="17"
+                           Height="15"
+                           Stretch="Uniform"
+                           Source="avares://PCL.Launcher/Assets/Images/title-v.png"
+                           IsHitTestVisible="False" />
                 </Border>
             </Grid>
             <Grid x:Name="PanTitleSelect"

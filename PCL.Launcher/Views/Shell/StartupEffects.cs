@@ -2,6 +2,7 @@ using System.Diagnostics;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
+using Avalonia.Threading;
 using PCL.Core.App;
 using PCL.Core.App.Configuration;
 using PCL.Core.App.Localization;
@@ -167,7 +168,15 @@ public sealed class StartupEffects(
         try
         {
             GameDownload.dlClientListMojangLoader.Start(1);
-            UpdateManager.serverLoader.Start(1);
+            // 云更新检查延后到窗口显示后，避免启动阶段的网络竞争拖慢首屏。
+            DispatcherTimer.RunOnce(
+                () =>
+                {
+                    try { UpdateManager.serverLoader.Start(1); }
+                    catch (Exception ex) { LogWrapper.Error(ex, "UI", "延迟启动更新检查失败"); }
+                },
+                TimeSpan.FromSeconds(2),
+                DispatcherPriority.Background);
             States.System.StartupCount += 1;
         }
         catch (Exception ex)
