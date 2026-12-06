@@ -1113,17 +1113,26 @@ public partial class PageToolsGameLinkViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            LogWrapper.Warn(ex, "Link", "获取联机大厅公告失败");
+            // PCL V 没有上游大厅公告服务的凭据，但大厅编号本身已包含 EasyTier
+            // 网络名和密钥，用公共节点即可直连。公告拉不到时降级为直连模式，
+            // 不把「无法连接到大厅服务器」当成致命错误。
+            LogWrapper.Trace("Link", $"联机大厅公告服务不可用，已切换为 EasyTier 直连模式：{ex.Message}");
             if (!IsCurrentAnnouncementRequest(requestId))
                 return;
 
-            LobbyInfoProvider.IsLobbyAvailable = false;
-            SetAnnouncementState(AnnouncementLoadState.Failed, AnnouncementFailureKind.Connect);
+            LobbyInfoProvider.IsLobbyAvailable = true;
+            LobbyInfoProvider.AllowCustomName = true;
+            LobbyInfoProvider.RequiresLogin = false;
+            LobbyInfoProvider.RequiresRealName = false;
+            ETRelay.RelayList = [];
+            Volatile.Write(ref _announcementItems, []);
+            SetAnnouncementState(AnnouncementLoadState.Loaded, AnnouncementFailureKind.None);
             await Dispatcher.UIThread.InvokeAsync(() =>
             {
                 if (!IsCurrentAnnouncementRequest(requestId))
                     return;
                 NotifyAnnouncement();
+                EnsureAccountState();
             });
         }
     }
@@ -1177,7 +1186,7 @@ public partial class PageToolsGameLinkViewModel : ViewModelBase
             catch (Exception ex)
             {
                 lastError = ex;
-                LogWrapper.Warn(ex, "Link", $"从服务器 {server} 获取联机大厅公告失败");
+                LogWrapper.Trace("Link", $"从服务器 {server} 获取联机大厅公告失败：{ex.Message}");
                 if (!TryApplyCurrentAnnouncementRequest(
                         requestId,
                         () =>

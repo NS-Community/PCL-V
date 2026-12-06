@@ -29,9 +29,9 @@ public static class EasyTierInstaller
         var archiveName = package.GetArchiveName(version);
         return
         [
+            $"https://github.com/EasyTier/EasyTier/releases/download/v{version}/{archiveName}",
             $"https://staticassets.naids.com/resources/pclce/static/easytier/{archiveName}",
-            $"https://s3.pysio.online/pcl2-ce/static/easytier/{archiveName}",
-            $"https://github.com/EasyTier/EasyTier/releases/download/v{version}/{archiveName}"
+            $"https://s3.pysio.online/pcl2-ce/static/easytier/{archiveName}"
         ];
     }
 
