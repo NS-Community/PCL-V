@@ -35,7 +35,7 @@ public class UpdatesWrapperModel : IUpdateSource
         foreach (var item in _sources)
             try
             {
-                item.RefreshCache();
+                if (!item.RefreshCache()) continue;
                 _versionSource = item;
                 break;
             }

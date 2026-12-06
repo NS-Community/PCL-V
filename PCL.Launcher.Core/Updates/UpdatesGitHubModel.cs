@@ -30,40 +30,56 @@ public class UpdatesGitHubModel : IUpdateSource
         return true;
     }
 
+    private static readonly object _refreshLock = new();
+
     public bool RefreshCache()
     {
         var cacheFile = Path.Combine(LauncherPaths.Temp, "Cache", "Update", "github-releases.json");
-        try
+        lock (_refreshLock)
         {
-            var info = new FileInfo(cacheFile);
-            if (info.Exists && (DateTime.Now - info.LastWriteTime).TotalHours < 1)
+            try
             {
-                var cached = Files.ReadAllTextOrEmpty(cacheFile);
-                if (!string.IsNullOrWhiteSpace(cached))
+                var info = new FileInfo(cacheFile);
+                if (info.Exists && (DateTime.Now - info.LastWriteTime).TotalHours < 1)
                 {
-                    _releases = LauncherCommon.GetJson(cached) as JsonArray;
-                    if (_releases is not null) return true;
+                    var cached = Files.ReadAllTextOrEmpty(cacheFile);
+                    if (!string.IsNullOrWhiteSpace(cached))
+                    {
+                        _releases = LauncherCommon.GetJson(cached) as JsonArray;
+                        if (_releases is not null) return true;
+                    }
                 }
             }
-        }
-        catch (Exception ex)
-        {
-            LauncherCommon.Log(ex, "[Update] 读取 GitHub 更新缓存失败");
-        }
+            catch (Exception ex)
+            {
+                LauncherCommon.Log(ex, "[Update] 读取 GitHub 更新缓存失败");
+            }
 
-        try
-        {
-            using var response = HttpRequest.Create(ReleasesApiUrl).SendAsync().GetAwaiter().GetResult();
-            var content = response.AsString();
-            _releases = LauncherCommon.GetJson(content) as JsonArray ?? [];
-            Files.WriteAllText(cacheFile, content);
-            return true;
-        }
-        catch (Exception ex)
-        {
-            LauncherCommon.Log(ex, "[Update] 获取 GitHub Releases 失败");
-            _releases = [];
-            return false;
+            try
+            {
+                using var response = HttpRequest.Create(ReleasesApiUrl).SendAsync().GetAwaiter().GetResult();
+                var content = response.AsString();
+                var parsed = LauncherCommon.GetJson(content) as JsonArray ?? [];
+                if (parsed.Count == 0)
+                    throw new Exception("GitHub Releases 返回空列表");
+                _releases = parsed;
+                try
+                {
+                    Files.WriteAllText(cacheFile, content);
+                }
+                catch (Exception ex)
+                {
+                    // 缓存文件被占用不影响本次使用，绝不能因此清空内存里的版本列表。
+                    LauncherCommon.Log(ex, "[Update] 写入 GitHub 更新缓存失败，继续使用本次拉取的数据");
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                LauncherCommon.Log(ex, "[Update] 获取 GitHub Releases 失败");
+                // 已有可用数据时保留，避免「再次检查」把版本列表抹成空。
+                return _releases is { Count: > 0 };
+            }
         }
     }
 
@@ -102,7 +118,7 @@ public class UpdatesGitHubModel : IUpdateSource
 
     public VersionAnnouncementDataModel GetAnnouncementList()
     {
-        if (_releases is null) RefreshCache();
+        if (_releases is null || _releases.Count == 0) RefreshCache();
         var result = new VersionAnnouncementDataModel();
         foreach (var node in _releases!.Take(3))
         {
@@ -159,7 +175,7 @@ public class UpdatesGitHubModel : IUpdateSource
 
     private JsonObject? GetLatestRelease(bool beta)
     {
-        if (_releases is null) RefreshCache();
+        if (_releases is null || _releases.Count == 0) RefreshCache();
         foreach (var node in _releases!)
         {
             if (node is not JsonObject release) continue;
