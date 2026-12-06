@@ -15,17 +15,7 @@ public static class UpdateManager
     public static UpdatesWrapperModel remoteServer = new(
         new List<IUpdateSource>
         {
-            new UpdatesMirrorChyanModel(),
-            new UpdatesRandomModel(
-            [
-                new UpdatesMinioModel("https://s3.pysio.online/pcl2-ce/", "Pysio"),
-                new UpdatesMinioModel(
-                    "https://staticassets.naids.com/resources/pclce/",
-                    "Naids")
-            ]),
-            new UpdatesMinioModel(
-                "https://github.com/PCL-Community/PCL2_CE_Server/raw/main/",
-                "GitHub")
+            new UpdatesGitHubModel()
         });
 
     public static Loading.LoaderCombo<JsonObject>? updateLoader;
@@ -121,7 +111,7 @@ public static class UpdateManager
                     SystemInfo.IsArm64System ? UpdateArch.Arm64 : UpdateArch.X64
                 );
 
-                Files.WriteAllText($"{LauncherPaths.Temp}CEUpdateLog.md", version.Changelog);
+                Files.WriteAllText($"{LauncherPaths.Temp}PCLVUpdateLog.md", version.Changelog);
                 LauncherCommon.Log(
                     $"[Update] 远程最新版本: {version.VersionName}, 当前版本: {LauncherCommon.VersionBaseName}");
                 if (!(SemVer.Parse(version.VersionName)
@@ -159,7 +149,8 @@ public static class UpdateManager
                         _ =>
                         {
                             var curHash = Files.GetFileSha256(dlTargetPath);
-                            if ((curHash ?? "") != (version.Sha256 ?? ""))
+                            if (!string.IsNullOrWhiteSpace(version.Sha256)
+                                && (curHash ?? "") != version.Sha256)
                                 throw new Exception(
                                     Lang.Text(
                                         "Update.Error.Sha256Mismatch",
@@ -301,7 +292,7 @@ public static class UpdateManager
         if (File.Exists(latestPclPath)
             && (Files.GetFileSha256(latestPclPath) ?? "") == (target.Sha256 ?? ""))
         {
-            LauncherCommon.Log("[System] 最新版 PCL CE 已存在，跳过下载");
+            LauncherCommon.Log("[System] 最新版 PCL V 已存在，跳过下载");
             return;
         }
 

@@ -49,7 +49,7 @@ public sealed class LinuxShortcutService : IShortcutService
             ?? Path.GetPathRoot(target) ?? Environment.CurrentDirectory
             : workingDirectory;
         var name = Path.GetFileNameWithoutExtension(shortcutPath);
-        if (string.IsNullOrWhiteSpace(name)) name = "PCL CE";
+        if (string.IsNullOrWhiteSpace(name)) name = "PCL V";
 
         var content = LinuxDesktopEntryFile.Build(
             name,

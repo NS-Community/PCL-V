@@ -617,7 +617,7 @@ public static partial class Config
         /// <summary>
         /// 正版登录方式。
         /// </summary>
-        [ConfigItem<MicrosoftLoginMethod>("LoginMsAuthType", MicrosoftLoginMethod.DeviceCode)] public partial MicrosoftLoginMethod MsLoginMethod { get; set; }
+        [ConfigItem<MicrosoftLoginMethod>("LoginMsAuthType", MicrosoftLoginMethod.AuthorizationCode)] public partial MicrosoftLoginMethod MsLoginMethod { get; set; }
     }
 
     /// <summary>

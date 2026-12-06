@@ -15,7 +15,7 @@
                        Title="{loc:Loc Setup.About.Title}">
                 <Grid Margin="21,40,21,16"
                       ColumnDefinitions="40,*,150"
-                      RowDefinitions="45,45,45">
+                      RowDefinitions="45,45,45,45">
                     <ui:MyImage Grid.Row="0"
                                 Width="34"
                                 Height="34"
@@ -31,8 +31,15 @@
                                 VerticalAlignment="Center"
                                 Source="avares://PCL.Launcher/Assets/Images/Heads/PCL-Community.png"
                                 PointerPressed="ImgPCLCommunity_PointerPressed" />
+                    <ui:MyImage Grid.Row="2"
+                                Width="34"
+                                Height="34"
+                                Margin="3"
+                                CornerRadius="17"
+                                VerticalAlignment="Center"
+                                Source="avares://PCL.Launcher/Assets/Images/Heads/Starxux.jpg" />
                     <ui:MyImage x:Name="ImgPCLLogo"
-                                Grid.Row="2"
+                                Grid.Row="3"
                                 Width="34"
                                 Height="34"
                                 Margin="3"
@@ -54,8 +61,14 @@
                                    IsHitTestVisible="False"
                                    Info="{loc:Loc Setup.About.Community.Info}"
                                    Title="{loc:Loc Setup.About.Community.Name}" />
+                    <ui:MyListItem Grid.Row="2"
+                                   Grid.Column="1"
+                                   Margin="-5,0,15,0"
+                                   IsHitTestVisible="False"
+                                   Info="{Binding StaffVariantInfo}"
+                                   Title="Starxux" />
                     <ui:MyListItem x:Name="ItemAboutPcl"
-                                   Grid.Row="2"
+                                   Grid.Row="3"
                                    Grid.Column="1"
                                    Margin="-5,0,15,0"
                                    IsHitTestVisible="False"
@@ -71,8 +84,13 @@
                                  Grid.Column="2"
                                  Height="35"
                                  Text="{loc:Loc Setup.About.GitHubHome}" />
-                    <ui:MyButton x:Name="BtnSourceCode"
+                    <ui:MyButton x:Name="BtnStarxuxHomepage"
                                  Grid.Row="2"
+                                 Grid.Column="2"
+                                 Height="35"
+                                 Text="{loc:Loc Setup.About.Staff.Variant.Homepage}" />
+                    <ui:MyButton x:Name="BtnSourceCode"
+                                 Grid.Row="3"
                                  Grid.Column="2"
                                  Height="35"
                                  Text="{loc:Loc Setup.About.SourceCode}" />
@@ -84,7 +102,7 @@
                 <Grid x:Name="PanThanks"
                       Margin="21,40,21,16"
                       ColumnDefinitions="40,*,150"
-                      RowDefinitions="45,45,45,45,45,45,45">
+                      RowDefinitions="45,45,45,45,45,45,45,45">
                     <ui:MyImage Grid.Row="0"
                                 Grid.Column="0"
                                 Width="34"
@@ -218,6 +236,26 @@
                                    IsHitTestVisible="False"
                                    Info="{loc:Loc Setup.About.SpecialThanks.Info.IconDesign}"
                                    Title="{loc:Loc Setup.About.SpecialThanks.Name.Emperormummy}" />
+
+                    <ui:MyImage Grid.Row="7"
+                                Grid.Column="0"
+                                Width="34"
+                                Height="34"
+                                Margin="3"
+                                CornerRadius="17"
+                                VerticalAlignment="Center"
+                                Source="avares://PCL.Launcher/Assets/Images/Heads/Wakareno.jpg" />
+                    <ui:MyListItem Grid.Row="7"
+                                   Grid.Column="1"
+                                   Margin="-5,0,0,0"
+                                   IsHitTestVisible="False"
+                                   Info="{loc:Loc Setup.About.SpecialThanks.Info.Wakareno}"
+                                   Title="{loc:Loc Setup.About.SpecialThanks.Name.Wakareno}" />
+                    <ui:MyButton x:Name="BtnWakarenoHomepage"
+                                 Grid.Row="7"
+                                 Grid.Column="2"
+                                 Height="35"
+                                 Text="{loc:Loc Setup.About.SpecialThanks.OpenHomepage}" />
                 </Grid>
             </ui:MyCard>
 

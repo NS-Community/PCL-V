@@ -140,7 +140,9 @@ public sealed partial class TelemetryService
         if (!await BuildProvenance.IsTrustedAsync().ConfigureAwait(false))
         {
             IsBuildUntrusted = true;
-            Context.Warn($"当前版本 {Basics.VersionName} 的文件哈希与官方发布资产不匹配，遥测上报已禁用");
+            // PCLV 是基于 PCL CE 源码修改的 fork，文件哈希必然与官方发布资产不匹配。
+            // 遥测本就不该上报，此提示对使用者无意义且会误报为错误，降为 Trace 仅留日志。
+            Context.Trace($"当前版本 {Basics.VersionName} 的文件哈希与官方发布资产不匹配，遥测上报已禁用");
             return;
         }
 

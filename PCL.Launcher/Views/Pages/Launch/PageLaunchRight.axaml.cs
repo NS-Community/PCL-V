@@ -176,7 +176,7 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
             }
             catch (Exception ex)
             {
-                LogWrapper.Error(ex, "Launch", "加载 PCL CE 主页自定义信息失败");
+                LogWrapper.Error(ex, "Launch", "加载 PCL V 主页自定义信息失败");
                 content = new HomepageContent
                 {
                     Kind = HomepageSourceKind.Blank,
@@ -248,7 +248,7 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
                 return;
 
             input = new string(input.Where(char.IsAsciiLetter).ToArray()).ToLowerInvariant();
-            if (!input.Contains("pclcommunity"))
+            if (!input.Contains("starxux"))
             {
                 HintService.Show(Hints.Info(Lang.Text("Launch.Right.CommunityHint.WrongInput")));
                 return;

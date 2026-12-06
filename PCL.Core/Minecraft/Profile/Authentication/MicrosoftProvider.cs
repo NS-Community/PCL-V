@@ -43,7 +43,9 @@ public sealed class MicrosoftProvider(
                 RedirectUri = string.Empty, // 由每次授权的回调通道提供
                 GetClient = () => NetworkService.GetClient(NetworkService.MicrosoftEntraId)
             }),
-            () => new LoopbackAuthorizationCodeReceiver(Lang.Text("Launch.Account.LoginDialog.BrowserCompleted")),
+            // 公开 Client ID 的注册回调为 login.live.com/oauth20_desktop.srf，
+            // 不支持回环回调，改用手动粘贴授权码的方式
+            () => new ManualAuthorizationCodeReceiver(),
             new XboxMinecraftTokenExchanger());
     }
 

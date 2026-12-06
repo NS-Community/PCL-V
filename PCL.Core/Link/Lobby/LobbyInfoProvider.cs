@@ -81,7 +81,7 @@ public static class LobbyInfoProvider
             }
             catch (Exception ex)
             {
-                LogWrapper.Error(ex, "Link", "大厅编号解析失败，可能是无效的 PCL CE 大厅编号: " + code);
+                LogWrapper.Error(ex, "Link", "大厅编号解析失败，可能是无效的 PCL V 大厅编号: " + code);
             }
         }
         else // 陶瓦

@@ -67,6 +67,12 @@ public sealed partial class RpcService
         foreach (var (func, name) in items) AddFunction(name, func);
     }
 
+    // PCLV 修复：原项目声明了 rpc-property 注入点却没有任何 [RegisterRpc] 属性，
+    // 导致每次启动收集器空转、弹出 "Dependency injection failed: rpc-property@128"。
+    // 注册一个只读版本属性，既消除误报，也为 RPC 提供有用的查询项。
+    [RegisterRpc("version")]
+    public static string RpcVersion => Basics.VersionName;
+
     [LifecycleDependencyInjection("rpc-property", AttributeTargets.Property)]
     private static void _CollectRpcPropertyRegistry(
         ImmutableList<(PropertyAccessor<string> prop, string name)> items)

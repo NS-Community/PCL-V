@@ -26,6 +26,9 @@ public partial class PageSetupAboutViewModel : ViewModelBase
 
     public string AboutInfo => FormatVersionInfo();
 
+    public string StaffVariantInfo =>
+        Lang.Text("Setup.About.Staff.Variant.Info", LauncherCommon.VersionBaseName);
+
     public ObservableCollection<GitHubContributor> Contributors { get; } = [];
 
     public IReadOnlyList<ThirdPartyLicenseModel> Licenses => Basics.Metadata.Licenses;

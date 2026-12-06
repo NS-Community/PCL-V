@@ -23,6 +23,8 @@ public sealed class AuthorizationCodeCommand(
         using var receiver = receiverFactory();
         var pkce = PkceCodePair.Create();
         var state = Base64Url.EncodeToString(RandomNumberGenerator.GetBytes(16));
+        // 手动回调通道无法从网址带出 state，由命令直接回填，保持与回环回调一致的校验
+        if (receiver is IStateAwareReceiver stateAware) stateAware.ExpectedState = state;
         var authorizeUri = new Uri(client.GetAuthorizeUrl(scopes, state, new Dictionary<string, string>
         {
             ["redirect_uri"] = receiver.RedirectUri,

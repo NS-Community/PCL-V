@@ -42,6 +42,10 @@ public partial class PageSetupAbout : MyPageRight
         BtnPysioBlog.Click += (_, _) => Basics.OpenPath("https://www.pysio.online");
         BtnYunmoanWebsite.Click += (_, _) => Basics.OpenPath("https://www.zyghit.cn");
         BtnEasyTierWebsite.Click += (_, _) => Basics.OpenPath("https://easytier.cn");
+        BtnWakarenoHomepage.Click += (_, _) =>
+            Basics.OpenPath("https://space.bilibili.com/627676911");
+        BtnStarxuxHomepage.Click += (_, _) =>
+            Basics.OpenPath("https://space.bilibili.com/429578879");
 
         Loaded += (_, _) =>
         {

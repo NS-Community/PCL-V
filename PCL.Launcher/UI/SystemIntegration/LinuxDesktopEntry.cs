@@ -34,7 +34,7 @@ public static class LinuxDesktopEntry
 
             var desktopPath = Path.Combine(applications, $"{AppId}.desktop");
             var content = LinuxDesktopEntryFile.Build(
-                "PCL Community Edition",
+                "Plain Craft Launcher Variant",
                 "Plain Craft Launcher Community Edition",
                 executable,
                 workingDirectory: AppContext.BaseDirectory,
