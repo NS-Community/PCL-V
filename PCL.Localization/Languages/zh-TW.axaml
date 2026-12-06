@@ -1487,6 +1487,16 @@
     <sys:String x:Key="Launch.Account.Error.SwitchPage">切換登入分頁失敗（{0}）</sys:String>
     <sys:String x:Key="Launch.Account.Login">登入</sys:String>
     <sys:String x:Key="Launch.Account.LoginCancelled">已取消登入！</sys:String>
+    <sys:String x:Key="Launch.Account.Error.Friendly">微軟驗證失敗：{0}</sys:String>
+    <sys:String x:Key="Launch.Account.Error.Aadsts700016">微軟不認識這個應用程式 ID，請改用最新版 PCL V 再試。</sys:String>
+    <sys:String x:Key="Launch.Account.Error.Aadsts65001">需要你先在微軟頁面同意授權，請重新登入並點「接受」。</sys:String>
+    <sys:String x:Key="Launch.Account.Error.Aadsts50076">你的微軟帳號要求額外安全驗證，請在網頁上完成簡訊或驗證器驗證。</sys:String>
+    <sys:String x:Key="Launch.Account.Error.Aadsts50126">帳號或密碼不對，請確認後重試。</sys:String>
+    <sys:String x:Key="Launch.Account.Error.InvalidGrant">登入憑證已過期，請重新走一遍微軟登入。</sys:String>
+    <sys:String x:Key="Launch.Account.Error.AccessDenied">你在微軟頁面取消了授權。</sys:String>
+    <sys:String x:Key="Launch.Account.Error.ExpiredToken">授權碼已過期，請重新登入。</sys:String>
+    <sys:String x:Key="Launch.Account.Error.Xsts">Xbox 驗證失敗，請確認微軟帳號狀態正常。</sys:String>
+    <sys:String x:Key="Launch.Account.Error.NotOwned">這個微軟帳號沒有 Minecraft，請先在微軟官網購買或綁定。</sys:String>
     <sys:String x:Key="Launch.Account.Type.Microsoft">微軟驗證</sys:String>
     <sys:String x:Key="Launch.Account.Type.Offline">離線驗證</sys:String>
     <sys:String x:Key="Launch.Account.Type.ThirdParty">第三方驗證</sys:String>
@@ -1870,6 +1880,16 @@
     <sys:String x:Key="Main.Extra.GiveUp.ToolTip">投降</sys:String>
     <sys:String x:Key="Main.Extra.ShutdownMinecraft.ToolTip">關閉 Minecraft</sys:String>
     <sys:String x:Key="Main.Extra.TaskManager.ToolTip">任務管理</sys:String>
+    <sys:String x:Key="Main.Extra.AccountSwitch.ToolTip">切換正版帳號</sys:String>
+    <sys:String x:Key="Main.Extra.AccountSwitch.Title">選擇要使用的正版帳號</sys:String>
+    <sys:String x:Key="Main.Extra.AccountSwitch.Success">已切換到帳號 {0}</sys:String>
+    <sys:String x:Key="Main.Extra.MemoryOptimize.ToolTip">最佳化記憶體</sys:String>
+    <sys:String x:Key="Main.Extra.MemoryOptimize.Success">已釋放約 {0} MB 記憶體</sys:String>
+    <sys:String x:Key="Main.Extra.Addons.ToolTip">外掛與主題</sys:String>
+    <sys:String x:Key="Main.Extra.Addons.Title">選擇要套用的主題包</sys:String>
+    <sys:String x:Key="Main.Extra.Addons.None">PCL 目錄裡還沒有可用的主題包</sys:String>
+    <sys:String x:Key="Main.Extra.Addons.Applied">已套用主題：{0}</sys:String>
+    <sys:String x:Key="Main.Extra.Addons.Failed">主題套用失敗，請檢查 PCL\Addons 下的清單檔案</sys:String>
     <sys:String x:Key="Main.Extra.UpdateRestart.ToolTip">重啟 PCL V 以應用軟體更新</sys:String>
     <sys:String x:Key="Main.Extra.UpdateRestart.ToolTipWithVersion">重啟 PCL V 以應用軟體更新 ({0} → {1})</sys:String>
     <sys:String x:Key="Main.HiddenFeature.Disabled">功能隱藏設定已暫時關閉！</sys:String>
@@ -2529,6 +2549,9 @@
     <sys:String x:Key="Setup.About.EasterEgg.Encouragement">嗯，加油吧，嗯……</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.HiddenTheme">隱藏主題 混亂黃 已……嗯不對，這是 PCL V，應該沒有這東西……</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.NiceClick">點這個很好玩嗎……</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Game.Title">接住花體 V</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Game.Hint">剩餘 {0} 秒，點中亂跑的 V！</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Game.Result">時間到！接住了 {0} 個 V</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.NothingBehind">後面什麼都沒有了哦！</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.StillClicking">還點？</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.StillStaring">你怎麽還這麼無聊啊？</sys:String>
@@ -3685,6 +3708,8 @@
     <sys:String x:Key="Update.Error.FileNotFound">找不到更新檔案</sys:String>
     <sys:String x:Key="Update.Error.OperationFailed">更新操作失敗。請檢視錯誤詳情。</sys:String>
     <sys:String x:Key="Update.Error.Sha256Mismatch">更新檔案 SHA256 不正確，應該為 {0}，實際為 {1}</sys:String>
+    <sys:String x:Key="Update.Error.SignatureFailed">更新簽章驗證失敗：{0}</sys:String>
+    <sys:String x:Key="Update.Error.SignatureMissing">找不到此版本的 sigstore 簽章，已停止更新</sys:String>
     <sys:String x:Key="Update.Error.UnableToGetUpdate">無法取得更新</sys:String>
     <sys:String x:Key="Update.Error.UpdateBlocked">更新失敗</sys:String>
     <sys:String x:Key="Update.Error.UpdateBlockedMessage">由於被 Windows 安全中心攔截，或存在權限問題，導致 PCL V 無法更新。&#xA;請將 PCL V 所在資料夾加入白名單，或手動用 {0}PCL\PCL.Launcher.exe 取代目前檔案！</sys:String>
@@ -3696,6 +3721,7 @@
 
     <sys:String x:Key="Update.Task.ApplyFile">應用檔案</sys:String>
     <sys:String x:Key="Update.Task.Check">校驗更新</sys:String>
+    <sys:String x:Key="Update.Task.VerifySignature">驗證 sigstore 簽章</sys:String>
     <sys:String x:Key="Update.Task.DownloadFile">下載檔案</sys:String>
     <sys:String x:Key="Update.Task.DownloadLatestStable">下載最新穩定版</sys:String>
     <sys:String x:Key="Update.Task.DownloadUpdateFile">下載更新檔案</sys:String>

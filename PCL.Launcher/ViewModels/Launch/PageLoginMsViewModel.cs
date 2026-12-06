@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PCL.Core.App.Localization;
 using PCL.Core.Minecraft.Profile;
+using PCL.Core.Minecraft.Profile.Authentication;
 using PCL.Core.UI.Hints;
 using PCL.Core.ViewModel;
 using PCL.Views.Pages.Launch;
@@ -125,11 +126,12 @@ public partial class PageLoginMsViewModel : ViewModelBase
             }
             else
             {
+                var friendly = MicrosoftAuthErrorHelper.Describe(ex);
                 LauncherCommon.Log(
                     ex,
-                    Lang.Text("Launch.Account.Microsoft.LoginFailed.Title"),
+                    $"{Lang.Text("Launch.Account.Microsoft.LoginFailed.Title")}\r\n{friendly}",
                     LauncherLogLevel.Msgbox,
-                    userSummary: Lang.Text("Launch.Account.Microsoft.LoginFailed.Title"));
+                    userSummary: friendly);
             }
         }
         finally

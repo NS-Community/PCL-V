@@ -112,6 +112,8 @@ public partial class PageSetupUpdateViewModel : ViewModelBase
         CheckAgainEnabled = false;
         try
         {
+            // 手动检查始终拉取最新 Release，避免刚发布的版本被 1 小时缓存挡住。
+            await Task.Run(() => UpdateManager.remoteServer.RefreshCache(true));
             var channel = UpdateManager.IsCurrentVersionBeta
                 ? UpdateSourceChannel.Beta
                 : UpdateSourceChannel.Stable;

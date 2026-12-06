@@ -6,10 +6,13 @@ using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.App.Media;
 using PCL.Core.Logging;
+using PCL.Core.Minecraft.Profile;
+using PCL.Core.Minecraft.Profile.Models;
 using PCL.Core.Minecraft.Watcher;
 using PCL.Navigation;
 using PCL.Network;
 using PCL.UI;
+using PCL.UI.Addons;
 using PCL.UI.Controls;
 
 namespace PCL.Views.Shell;
@@ -22,16 +25,20 @@ public sealed class ExtraButtonsPanel : StackPanel
 {
     private static readonly TimeSpan StateRefreshInterval = TimeSpan.FromSeconds(1d);
 
+    private readonly MyExtraButton _account;
+    private readonly MyExtraButton _addons;
     private readonly MyExtraButton _april;
     private readonly MyExtraButton _backToTop;
     private readonly MyExtraButton _download;
     private readonly MyExtraButton _log;
+    private readonly MyExtraButton _memory;
     private readonly MyExtraButton _music;
     private readonly MyExtraButton _shutdown;
     private readonly DispatcherTimer _stateTimer;
 
     private readonly MyExtraButton _updateRestart;
     private ScrollViewer? _hookedScroll;
+    private DateTime _lastMemoryOptimize;
     private object?[]? _updateRestartTooltipArgs;
 
     private string? _updateRestartTooltipKey;
@@ -49,6 +56,14 @@ public sealed class ExtraButtonsPanel : StackPanel
             "lucide/refresh-cw",
             "Main.Extra.UpdateRestart.ToolTip",
             UpdateRestart);
+        _account = CreateButton(
+            "lucide/user-round",
+            "Main.Extra.AccountSwitch.ToolTip",
+            SwitchAccount);
+        _addons = CreateButton(
+            "lucide/puzzle",
+            "Main.Extra.Addons.ToolTip",
+            ApplyAddon);
         _backToTop = CreateButton(
             "lucide/arrow-up-to-line",
             "Main.Extra.BackToTop.ToolTip",
@@ -63,11 +78,18 @@ public sealed class ExtraButtonsPanel : StackPanel
             "Main.Extra.ShutdownMinecraft.ToolTip",
             ShutdownMinecraft);
         _log = CreateButton("lucide/scroll-text", "Main.Extra.GameLog.ToolTip", ShowGameLog);
+        _memory = CreateButton(
+            "lucide/gauge",
+            "Main.Extra.MemoryOptimize.ToolTip",
+            OptimizeMemory);
         _music = CreateButton(string.Empty, string.Empty, ToggleMusic);
         _music.CanRightClick = true;
         _music.RightClick += (_, _) => MusicNextAction?.Invoke();
 
         _updateRestart.showCheck = () => UpdateManager.isUpdateWaitingRestart;
+        _account.showCheck = () => ProfileService.Profiles.Count(
+            p => p.ProfileType == ProfileType.Microsoft) > 1;
+        _addons.showCheck = () => PclvAddonService.LoadAll().Count > 0;
         _backToTop.showCheck = CanScrollToTop;
         _download.showCheck = () => NetFacade.HasDownloadingTask()
             && PageRouter.Current.Page != PageIds.TaskManager;
@@ -76,6 +98,7 @@ public sealed class ExtraButtonsPanel : StackPanel
             && PageRouter.Current.Page == PageIds.Launch;
         _shutdown.showCheck = () => GameWatcherService.HasLiveSessions;
         _log.showCheck = ShowLogButton;
+        _memory.showCheck = () => true;
         _music.showCheck = () => MusicStateProvider?.Invoke() is { Visible: true }
             && MediaService.Current?.IsAvailable == true;
 
@@ -170,11 +193,14 @@ public sealed class ExtraButtonsPanel : StackPanel
             UpdateScrollHook();
             _updateRestart.ShowRefresh();
             RefreshUpdateRestartTooltip();
+            _account.ShowRefresh();
+            _addons.ShowRefresh();
             _backToTop.ShowRefresh();
             _download.ShowRefresh();
             _april.ShowRefresh();
             _shutdown.ShowRefresh();
             _log.ShowRefresh();
+            _memory.ShowRefresh();
             _music.ShowRefresh();
             RefreshMusicAppearance();
         }
@@ -306,6 +332,32 @@ public sealed class ExtraButtonsPanel : StackPanel
         PageRouter.Navigate(PageIds.GameLog);
     }
 
+    private static async void SwitchAccount()
+    {
+        var profiles = ProfileService.Profiles
+            .Where(p => p.ProfileType == ProfileType.Microsoft)
+            .ToList();
+        if (profiles.Count <= 1) return;
+
+        var options = profiles
+            .Select(p => string.IsNullOrWhiteSpace(p.UserName) ? p.Uuid : p.UserName)
+            .ToList();
+        var index = await LaunchUi.ShowSelectAsync(Lang.Text("Main.Extra.AccountSwitch.Title"), options);
+        if (index is not { } selected || selected < 0 || selected >= profiles.Count) return;
+
+        try
+        {
+            ProfileService.Select(profiles[selected]);
+            UiInteraction.Hint(
+                Lang.Text("Main.Extra.AccountSwitch.Success", options[selected]),
+                NotificationType.Success);
+        }
+        catch (Exception ex)
+        {
+            LogWrapper.Error(ex, "UI", "切换正版账号失败");
+        }
+    }
+
     private static void UpdateRestart()
     {
         UpdateManager.UpdateRestart(true);
@@ -341,6 +393,59 @@ public sealed class ExtraButtonsPanel : StackPanel
         catch (Exception ex)
         {
             LogWrapper.Error(ex, "UI", "强制关闭所有 Minecraft 失败");
+        }
+    }
+
+    private static async void ApplyAddon()
+    {
+        var addons = PclvAddonService.LoadAll();
+        if (addons.Count == 0)
+        {
+            UiInteraction.Hint(Lang.Text("Main.Extra.Addons.None"), NotificationType.Info);
+            return;
+        }
+
+        var index = await LaunchUi.ShowSelectAsync(
+            Lang.Text("Main.Extra.Addons.Title"),
+            addons.Select(a => a.Manifest.Name).ToList());
+        if (index is not { } selected || selected < 0 || selected >= addons.Count) return;
+
+        try
+        {
+            PclvAddonService.Apply(addons[selected]);
+            UiInteraction.Hint(
+                Lang.Text("Main.Extra.Addons.Applied", addons[selected].Manifest.Name),
+                NotificationType.Success);
+        }
+        catch (Exception ex)
+        {
+            LogWrapper.Warn(ex, "UI", "应用插件主题失败");
+            UiInteraction.Hint(
+                Lang.Text("Main.Extra.Addons.Failed"),
+                NotificationType.Error);
+        }
+    }
+
+    private void OptimizeMemory()
+    {
+        if (DateTime.Now - _lastMemoryOptimize < TimeSpan.FromSeconds(10)) return;
+        _lastMemoryOptimize = DateTime.Now;
+
+        try
+        {
+            var before = GC.GetTotalMemory(false);
+            GC.Collect(GC.MaxGeneration, GCCollectionMode.Forced, blocking: true, compacting: true);
+            GC.WaitForPendingFinalizers();
+            GC.Collect(GC.MaxGeneration, GCCollectionMode.Forced, blocking: true, compacting: true);
+            var after = GC.GetTotalMemory(false);
+            var released = Math.Max(0, (before - after) / 1024d / 1024d);
+            UiInteraction.Hint(
+                Lang.Text("Main.Extra.MemoryOptimize.Success", Math.Round(released, 1)),
+                NotificationType.Success);
+        }
+        catch (Exception ex)
+        {
+            LogWrapper.Warn("UI", $"内存优化失败：{ex.Message}");
         }
     }
 

@@ -30,12 +30,12 @@ public class UpdatesWrapperModel : IUpdateSource
         return _sources.Any(x => x.IsAvailable());
     }
 
-    public bool RefreshCache()
+    public bool RefreshCache(bool force = false)
     {
         foreach (var item in _sources)
             try
             {
-                if (!item.RefreshCache()) continue;
+                if (!item.RefreshCache(force)) continue;
                 _versionSource = item;
                 break;
             }

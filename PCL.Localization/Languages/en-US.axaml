@@ -1522,6 +1522,16 @@
     <sys:String x:Key="Launch.Account.Error.SwitchPage">Failed to switch login page. ({0})</sys:String>
     <sys:String x:Key="Launch.Account.Login">Log in</sys:String>
     <sys:String x:Key="Launch.Account.LoginCancelled">Login canceled!</sys:String>
+    <sys:String x:Key="Launch.Account.Error.Friendly">Microsoft verification failed: {0}</sys:String>
+    <sys:String x:Key="Launch.Account.Error.Aadsts700016">Microsoft does not recognize this app ID. Please use the latest PCL V.</sys:String>
+    <sys:String x:Key="Launch.Account.Error.Aadsts65001">You need to approve the request on Microsoft's page. Please sign in again and choose Accept.</sys:String>
+    <sys:String x:Key="Launch.Account.Error.Aadsts50076">Your Microsoft account requires extra security verification. Complete it in the browser.</sys:String>
+    <sys:String x:Key="Launch.Account.Error.Aadsts50126">Incorrect account or password. Please check and try again.</sys:String>
+    <sys:String x:Key="Launch.Account.Error.InvalidGrant">Your sign-in session expired. Please sign in with Microsoft again.</sys:String>
+    <sys:String x:Key="Launch.Account.Error.AccessDenied">You cancelled the authorization on Microsoft's page.</sys:String>
+    <sys:String x:Key="Launch.Account.Error.ExpiredToken">The authorization code expired. Please sign in again.</sys:String>
+    <sys:String x:Key="Launch.Account.Error.Xsts">Xbox authentication failed. Please check that your Microsoft account is in good standing.</sys:String>
+    <sys:String x:Key="Launch.Account.Error.NotOwned">This Microsoft account does not own Minecraft. Purchase or link it on Microsoft's website first.</sys:String>
     <sys:String x:Key="Launch.Account.Type.Microsoft">Microsoft</sys:String>
     <sys:String x:Key="Launch.Account.Type.Offline">Offline</sys:String>
     <sys:String x:Key="Launch.Account.Type.ThirdParty">Third-party</sys:String>
@@ -1916,6 +1926,16 @@
     <sys:String x:Key="Main.Extra.GiveUp.ToolTip">Surrender</sys:String>
     <sys:String x:Key="Main.Extra.ShutdownMinecraft.ToolTip">Close Minecraft</sys:String>
     <sys:String x:Key="Main.Extra.TaskManager.ToolTip">Task manager</sys:String>
+    <sys:String x:Key="Main.Extra.AccountSwitch.ToolTip">Switch premium account</sys:String>
+    <sys:String x:Key="Main.Extra.AccountSwitch.Title">Choose a premium account</sys:String>
+    <sys:String x:Key="Main.Extra.AccountSwitch.Success">Switched to account {0}</sys:String>
+    <sys:String x:Key="Main.Extra.MemoryOptimize.ToolTip">Optimize memory</sys:String>
+    <sys:String x:Key="Main.Extra.MemoryOptimize.Success">Freed about {0} MB of memory</sys:String>
+    <sys:String x:Key="Main.Extra.Addons.ToolTip">Addons and themes</sys:String>
+    <sys:String x:Key="Main.Extra.Addons.Title">Choose a theme pack</sys:String>
+    <sys:String x:Key="Main.Extra.Addons.None">No theme packs found in the PCL folder</sys:String>
+    <sys:String x:Key="Main.Extra.Addons.Applied">Applied theme: {0}</sys:String>
+    <sys:String x:Key="Main.Extra.Addons.Failed">Could not apply the theme. Check PCL\Addons manifests.</sys:String>
     <sys:String x:Key="Main.Extra.UpdateRestart.ToolTip">Restart PCL V to apply software updates</sys:String>
     <sys:String x:Key="Main.Extra.UpdateRestart.ToolTipWithVersion">Restart PCL V to apply software updates ({0} → {1})</sys:String>
     <sys:String x:Key="Main.HiddenFeature.Disabled">The feature hiding setting has been temporarily disabled!</sys:String>
@@ -2579,6 +2599,9 @@
     <sys:String x:Key="Setup.About.EasterEgg.Encouragement">Uh, keep going, uh...</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.HiddenTheme">The hidden theme "Chaos Yellow" has been unlocked... wait, this is PCL V, probably not...</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.NiceClick">Is this fun to click...</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Game.Title">Catch the V</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Game.Hint">{0} seconds left. Click the running V!</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Game.Result">Time's up! You caught {0} V's</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.NothingBehind">There's nothing behind this!</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.StillClicking">Still clicking?</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.StillStaring">How are you still so bored?</sys:String>
@@ -3747,6 +3770,8 @@
     <sys:String x:Key="Update.Error.FileNotFound">Update file not found</sys:String>
     <sys:String x:Key="Update.Error.OperationFailed">An update operation failed. See the details below.</sys:String>
     <sys:String x:Key="Update.Error.Sha256Mismatch">Update file SHA256 mismatch. Expected: {0}, actual: {1}</sys:String>
+    <sys:String x:Key="Update.Error.SignatureFailed">Update signature verification failed: {0}</sys:String>
+    <sys:String x:Key="Update.Error.SignatureMissing">No sigstore signature found for this version. Update stopped.</sys:String>
     <sys:String x:Key="Update.Error.UnableToGetUpdate">Unable to get update information</sys:String>
     <sys:String x:Key="Update.Error.UpdateBlocked">Update failed</sys:String>
     <sys:String x:Key="Update.Error.UpdateBlockedMessage">PCL V cannot update because it was blocked by Windows Security or does not have sufficient permissions.&#xA;Please add the PCL V folder to the exclusion list, or manually replace the current file with {0}PCL\PCL.Launcher.exe!</sys:String>
@@ -3758,6 +3783,7 @@
 
     <sys:String x:Key="Update.Task.ApplyFile">Apply file</sys:String>
     <sys:String x:Key="Update.Task.Check">Verify update</sys:String>
+    <sys:String x:Key="Update.Task.VerifySignature">Verify sigstore signature</sys:String>
     <sys:String x:Key="Update.Task.DownloadFile">Download file</sys:String>
     <sys:String x:Key="Update.Task.DownloadLatestStable">Download latest stable</sys:String>
     <sys:String x:Key="Update.Task.DownloadUpdateFile">Download update file</sys:String>

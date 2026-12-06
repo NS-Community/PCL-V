@@ -16,7 +16,7 @@ public interface IUpdateSource
     ///     确保最新版本
     /// </summary>
     /// <returns>True 表示更新成功，False 表示没有数据更新</returns>
-    bool RefreshCache();
+    bool RefreshCache(bool force = false);
 
     VersionDataModel GetLatestVersion(UpdateSourceChannel channel, UpdateArch arch);
 

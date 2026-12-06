@@ -3,6 +3,7 @@ using System.Diagnostics;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.IO;
+using PCL.Core.IO.Net.Http;
 using PCL.Core.Utils;
 using PCL.Core.Utils.OS;
 
@@ -143,6 +144,21 @@ public static class UpdateManager
                         SystemInfo.IsArm64System ? UpdateArch.Arm64 : UpdateArch.X64,
                         dlTargetPath),
 
+
+                    new Loading.LoaderTask<int, int>(
+                        Lang.Text("Update.Task.VerifySignature"),
+                        _ =>
+                        {
+                            if (string.IsNullOrWhiteSpace(version.SigstoreUrl))
+                                throw new Exception(Lang.Text("Update.Error.SignatureMissing"));
+                            using var response = HttpRequest.Create(version.SigstoreUrl)
+                                .SendAsync()
+                                .GetAwaiter()
+                                .GetResult();
+                            var bundle = response.AsString();
+                            if (!SigstoreVerifier.TryVerify(bundle, dlTargetPath, out var error))
+                                throw new Exception(error);
+                        }),
 
                     new Loading.LoaderTask<int, int>(
                         Lang.Text("Update.Task.Check"),

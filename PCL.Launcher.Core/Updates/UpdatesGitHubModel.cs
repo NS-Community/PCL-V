@@ -32,7 +32,7 @@ public class UpdatesGitHubModel : IUpdateSource
 
     private static readonly object _refreshLock = new();
 
-    public bool RefreshCache()
+    public bool RefreshCache(bool force = false)
     {
         var cacheFile = Path.Combine(LauncherPaths.Temp, "Cache", "Update", "github-releases.json");
         lock (_refreshLock)
@@ -40,7 +40,7 @@ public class UpdatesGitHubModel : IUpdateSource
             try
             {
                 var info = new FileInfo(cacheFile);
-                if (info.Exists && (DateTime.Now - info.LastWriteTime).TotalHours < 1)
+                if (!force && info.Exists && (DateTime.Now - info.LastWriteTime).TotalHours < 1)
                 {
                     var cached = Files.ReadAllTextOrEmpty(cacheFile);
                     if (!string.IsNullOrWhiteSpace(cached))
@@ -103,6 +103,7 @@ public class UpdatesGitHubModel : IUpdateSource
             VersionName = NormalizeVersion(release["tag_name"]?.ToString() ?? ""),
             VersionCode = 0,
             Sha256 = GetSha256(asset),
+            SigstoreUrl = (asset["browser_download_url"]?.ToString() ?? "") + ".sigstore.json",
             Changelog = release["body"]?.ToString() ?? ""
         };
     }

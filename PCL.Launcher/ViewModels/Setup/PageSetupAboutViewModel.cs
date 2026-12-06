@@ -9,6 +9,7 @@ using PCL.Core.UI.Dialogs;
 using PCL.Core.UI.Hints;
 using PCL.Core.ViewModel;
 using PCL.Network;
+using PCL.UI.EasterEgg;
 
 namespace PCL;
 
@@ -100,6 +101,9 @@ public partial class PageSetupAboutViewModel : ViewModelBase
                         if (boredResult.Button == 2)
                             HintService.Show(
                                 Hints.Info(Lang.Text("Setup.About.EasterEgg.Bored.Response")));
+                        break;
+                    case 30:
+                        VKeyCatchGame.Show();
                         break;
                     case 50:
                         HintService.Show(

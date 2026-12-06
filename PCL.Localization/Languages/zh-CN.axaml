@@ -1522,6 +1522,16 @@
     <sys:String x:Key="Launch.Account.Error.SwitchPage">切换登录分页失败（{0}）</sys:String>
     <sys:String x:Key="Launch.Account.Login">登录</sys:String>
     <sys:String x:Key="Launch.Account.LoginCancelled">已取消登录！</sys:String>
+    <sys:String x:Key="Launch.Account.Error.Friendly">微软验证失败：{0}</sys:String>
+    <sys:String x:Key="Launch.Account.Error.Aadsts700016">微软不认识这个应用 ID，请换用最新版 PCL V 再试。</sys:String>
+    <sys:String x:Key="Launch.Account.Error.Aadsts65001">需要你先在微软页面同意授权，请重新登录并点「接受」。</sys:String>
+    <sys:String x:Key="Launch.Account.Error.Aadsts50076">你的微软账号要求额外安全验证，请在网页上完成短信或验证器验证。</sys:String>
+    <sys:String x:Key="Launch.Account.Error.Aadsts50126">账号或密码不对，请确认后重试。</sys:String>
+    <sys:String x:Key="Launch.Account.Error.InvalidGrant">登录凭据已过期，请重新走一遍微软登录。</sys:String>
+    <sys:String x:Key="Launch.Account.Error.AccessDenied">你在微软页面取消了授权。</sys:String>
+    <sys:String x:Key="Launch.Account.Error.ExpiredToken">授权码已过期，请重新登录。</sys:String>
+    <sys:String x:Key="Launch.Account.Error.Xsts">Xbox 身份验证失败，请确认微软账号状态正常。</sys:String>
+    <sys:String x:Key="Launch.Account.Error.NotOwned">这个微软账号没有 Minecraft，请先在微软官网购买或绑定。</sys:String>
     <sys:String x:Key="Launch.Account.Type.Microsoft">正版验证</sys:String>
     <sys:String x:Key="Launch.Account.Type.Offline">离线验证</sys:String>
     <sys:String x:Key="Launch.Account.Type.ThirdParty">第三方验证</sys:String>
@@ -1916,6 +1926,16 @@
     <sys:String x:Key="Main.Extra.GiveUp.ToolTip">投降</sys:String>
     <sys:String x:Key="Main.Extra.ShutdownMinecraft.ToolTip">关闭 Minecraft</sys:String>
     <sys:String x:Key="Main.Extra.TaskManager.ToolTip">任务管理</sys:String>
+    <sys:String x:Key="Main.Extra.AccountSwitch.ToolTip">切换正版账号</sys:String>
+    <sys:String x:Key="Main.Extra.AccountSwitch.Title">选择要使用的正版账号</sys:String>
+    <sys:String x:Key="Main.Extra.AccountSwitch.Success">已切换到账号 {0}</sys:String>
+    <sys:String x:Key="Main.Extra.MemoryOptimize.ToolTip">优化内存</sys:String>
+    <sys:String x:Key="Main.Extra.MemoryOptimize.Success">已释放约 {0} MB 内存</sys:String>
+    <sys:String x:Key="Main.Extra.Addons.ToolTip">插件与主题</sys:String>
+    <sys:String x:Key="Main.Extra.Addons.Title">选择要应用的主题包</sys:String>
+    <sys:String x:Key="Main.Extra.Addons.None">PCL 目录里还没有可用的主题包</sys:String>
+    <sys:String x:Key="Main.Extra.Addons.Applied">已应用主题：{0}</sys:String>
+    <sys:String x:Key="Main.Extra.Addons.Failed">主题应用失败，请检查 PCL\Addons 下的清单文件</sys:String>
     <sys:String x:Key="Main.Extra.UpdateRestart.ToolTip">重启 PCL V 以应用软件更新</sys:String>
     <sys:String x:Key="Main.Extra.UpdateRestart.ToolTipWithVersion">重启 PCL V 以应用软件更新 ({0} → {1})</sys:String>
     <sys:String x:Key="Main.HiddenFeature.Disabled">功能隐藏设置已暂时关闭！</sys:String>
@@ -2579,6 +2599,9 @@
     <sys:String x:Key="Setup.About.EasterEgg.Encouragement">嗯，加油吧，嗯……</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.HiddenTheme">隐藏主题 混乱黄 已……嗯不对，这是 PCL V，应该没有这玩意……</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.NiceClick">点这个很好玩么……</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Game.Title">接住花体 V</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Game.Hint">剩余 {0} 秒，点中乱跑的 V！</sys:String>
+    <sys:String x:Key="Setup.About.EasterEgg.Game.Result">时间到！接住了 {0} 个 V</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.NothingBehind">后面什么都没有了哦！</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.StillClicking">还点？</sys:String>
     <sys:String x:Key="Setup.About.EasterEgg.StillStaring">你咋还这么无聊啊？</sys:String>
@@ -3747,6 +3770,8 @@
     <sys:String x:Key="Update.Error.FileNotFound">找不到更新文件</sys:String>
     <sys:String x:Key="Update.Error.OperationFailed">更新操作失败。请查看错误详情。</sys:String>
     <sys:String x:Key="Update.Error.Sha256Mismatch">更新文件 SHA256 不正确，应该为 {0}，实际为 {1}</sys:String>
+    <sys:String x:Key="Update.Error.SignatureFailed">更新签名验证失败：{0}</sys:String>
+    <sys:String x:Key="Update.Error.SignatureMissing">未找到此版本的 sigstore 签名，已停止更新</sys:String>
     <sys:String x:Key="Update.Error.UnableToGetUpdate">无法获取更新</sys:String>
     <sys:String x:Key="Update.Error.UpdateBlocked">更新失败</sys:String>
     <sys:String x:Key="Update.Error.UpdateBlockedMessage">由于被 Windows 安全中心拦截，或者存在权限问题，导致 PCL V 无法更新。&#xA;请将 PCL V 所在文件夹加入白名单，或者手动用 {0}PCL\PCL.Launcher.exe 替换当前文件！</sys:String>
@@ -3758,6 +3783,7 @@
 
     <sys:String x:Key="Update.Task.ApplyFile">应用文件</sys:String>
     <sys:String x:Key="Update.Task.Check">校验更新</sys:String>
+    <sys:String x:Key="Update.Task.VerifySignature">验证 sigstore 签名</sys:String>
     <sys:String x:Key="Update.Task.DownloadFile">下载文件</sys:String>
     <sys:String x:Key="Update.Task.DownloadLatestStable">下载最新稳定版</sys:String>
     <sys:String x:Key="Update.Task.DownloadUpdateFile">下载更新文件</sys:String>
