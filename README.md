@@ -87,6 +87,8 @@ PCL V 的版本号与 PCL、PCL CE 主线并非严格对应关系，请不要向
 - 建议使用较新的操作系统，以获得更好的体验。
 - 在不受支持的系统上仍可尝试运行，但可能遇到更多问题。
 
+## 喜欢请给个STAR谢谢！
+
 ## 🔒 许可证
 
 - `PCL.Launcher/` 和 `PCL.Launcher.Core/` 使用 [自定义许可证](https://github.com/NS-Community/PCL-V/blob/main/PCL.Launcher.Core/LICENCE)
