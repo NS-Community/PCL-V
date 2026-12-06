@@ -1,0 +1,103 @@
+name: Release PCL V
+
+permissions:
+  contents: write
+  id-token: write
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release (e.g. 2.15.1)'
+        required: true
+        type: string
+      prerelease:
+        description: 'Publish as pre-release'
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  build:
+    name: Build ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: windows_x64
+            rid: win-x64
+            platform: x64
+            asset: PCLV_Release_x64.exe
+          - target: windows_ARM64
+            rid: win-arm64
+            platform: ARM64
+            asset: PCLV_Release_ARM64.exe
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Publish self-contained single file
+        shell: pwsh
+        env:
+          PCL_MS_CLIENT_ID: 00000000402b5328
+          PCL_DISABLE_DEBUG_HINT: 1
+        run: |
+          dotnet publish PCL.Launcher/PCL.Launcher.csproj `
+            -c Release -r ${{ matrix.rid }} -p:Platform=${{ matrix.platform }} `
+            -p:PublishSingleFile=true -p:SelfContained=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:EnableCompressionInSingleFile=true `
+            -p:DebugType=None -p:DebugSymbols=false `
+            -o out -v minimal
+          Move-Item out/PCL.Launcher.exe ${{ matrix.asset }}
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: ${{ matrix.target }}
+          path: ${{ matrix.asset }}
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          path: release
+          merge-multiple: true
+
+      - name: Sign release executables with sigstore
+        uses: sigstore/gh-action-sigstore-python@790bc6befb9d733738f18d8f895854b453640ec9 # v3.5.0
+        with:
+          inputs: |
+            release/*.exe
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+        with:
+          tag_name: v${{ inputs.version }}
+          name: Release ${{ inputs.version }}
+          body: |
+            PCL V ${{ inputs.version }}
+
+            基于 PCL Community Edition 二次开发，采用与 PCL2/CE 相同的 GitHub Releases 云更新与更新公告。
+
+            ## 下载
+            - Windows x64：`PCLV_Release_x64.exe`
+            - Windows ARM64：`PCLV_Release_ARM64.exe`
+
+            两个安装包均为自包含单文件，无需安装 .NET Runtime，兼容 Windows 10。
+
+            每个 exe 附带 `.sigstore.json` 签名，可使用 sigstore 验证来源。
+          prerelease: ${{ inputs.prerelease }}
+          files: release/*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

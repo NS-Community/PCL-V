@@ -4,6 +4,7 @@ using PCL.Core.App.Localization;
 using PCL.Core.IO;
 using PCL.Core.IO.Net.Http;
 using PCL.Core.Utils;
+using PCL.Core.Utils.OS;
 using PCL.Network;
 using PCL.Network.Loaders;
 
@@ -175,16 +176,27 @@ public class UpdatesGitHubModel : IUpdateSource
     {
         if (release["assets"] is not JsonArray assets)
             throw new Exception("GitHub 发布没有附加可下载文件");
-        var archName = arch == UpdateArch.Arm64 ? "arm64" : "x64";
-        var executables = assets
-            .OfType<JsonObject>()
-            .Where(x => (x["name"]?.ToString() ?? "")
-                .EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
-            .ToList();
-        var asset = executables.FirstOrDefault(x => (x["name"]?.ToString() ?? "")
-                        .Contains(archName, StringComparison.OrdinalIgnoreCase))
-                    ?? executables.FirstOrDefault();
-        return asset ?? throw new Exception("GitHub 发布没有可下载的执行文件");
+        var candidates = assets.OfType<JsonObject>().ToList();
+
+        var archName = arch == UpdateArch.Arm64
+            ? "arm64"
+            : SystemInfo.Is32BitSystem ? "x86" : "x64";
+        var platform = OperatingSystem.IsWindows() ? "win"
+            : OperatingSystem.IsMacOS() ? "macos"
+            : OperatingSystem.IsLinux() ? "linux"
+            : "";
+
+        // 优先精确匹配「平台-架构」，兼容 PCLV_Release_x64.exe 这类官方命名。
+        var asset = candidates.FirstOrDefault(x =>
+            (x["name"]?.ToString() ?? "").Contains($"{platform}-{archName}",
+                StringComparison.OrdinalIgnoreCase));
+        asset ??= candidates.FirstOrDefault(x =>
+            (x["name"]?.ToString() ?? "").Contains(archName, StringComparison.OrdinalIgnoreCase));
+
+        // 找不到精确匹配时退回任意 exe，兼容只发单平台安装包的 Release。
+        asset ??= candidates.FirstOrDefault(x =>
+            (x["name"]?.ToString() ?? "").EndsWith(".exe", StringComparison.OrdinalIgnoreCase));
+        return asset ?? throw new Exception("GitHub 发布没有匹配当前平台的可下载文件");
     }
 
     private static string GetSha256(JsonObject asset)
