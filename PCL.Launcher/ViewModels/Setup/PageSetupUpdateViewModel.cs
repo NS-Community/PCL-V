@@ -283,9 +283,7 @@ public partial class PageSetupUpdateViewModel : ViewModelBase
 
     public static void OpenReleasesPage()
     {
-        Basics.OpenPath(
-            "https://github.com/NS-Community/PCL-V/releases/tag/v"
-            + LauncherCommon.VersionBaseName);
+        Basics.OpenPath("https://github.com/NS-Community/PCL-V/releases/tag/v2.15.1");
     }
 
     /// <summary>切换更新通道；返回 false 表示用户取消，调用方需要把下拉恢复原值。</summary>
